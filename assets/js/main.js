@@ -63,3 +63,52 @@ if (menuButton && mainNav) {
   window.addEventListener('load', updateActiveLink);
   updateActiveLink();
 }
+
+const countdown = document.querySelector('[data-countdown]');
+
+if (countdown) {
+  const targetTime = new Date(countdown.dataset.countdown).getTime();
+  const countdownLabel = countdown.querySelector('.countdown-label');
+  const countdownValues = {
+    days: countdown.querySelector('[data-countdown-days]'),
+    hours: countdown.querySelector('[data-countdown-hours]'),
+    minutes: countdown.querySelector('[data-countdown-minutes]'),
+    seconds: countdown.querySelector('[data-countdown-seconds]'),
+  };
+  let countdownInterval;
+
+  const updateCountdown = () => {
+    const remainingTime = targetTime - Date.now();
+
+    if (remainingTime <= 0) {
+      Object.values(countdownValues).forEach((element) => {
+        if (element) element.textContent = '00';
+      });
+      countdown.classList.add('is-complete');
+      countdown.setAttribute('aria-label', 'Le BWAI 2026 est en cours');
+      if (countdownLabel) countdownLabel.textContent = 'Le BWAI 2026 est en cours';
+      window.clearInterval(countdownInterval);
+      return;
+    }
+
+    const days = Math.floor(remainingTime / 86400000);
+    const hours = Math.floor((remainingTime % 86400000) / 3600000);
+    const minutes = Math.floor((remainingTime % 3600000) / 60000);
+    const seconds = Math.floor((remainingTime % 60000) / 1000);
+
+    if (countdownValues.days) countdownValues.days.textContent = String(days).padStart(2, '0');
+    if (countdownValues.hours) countdownValues.hours.textContent = String(hours).padStart(2, '0');
+    if (countdownValues.minutes) countdownValues.minutes.textContent = String(minutes).padStart(2, '0');
+    if (countdownValues.seconds) countdownValues.seconds.textContent = String(seconds).padStart(2, '0');
+
+    countdown.setAttribute(
+      'aria-label',
+      `Le BWAI 2026 commence dans ${days} jours, ${hours} heures et ${minutes} minutes`,
+    );
+  };
+
+  if (!Number.isNaN(targetTime)) {
+    updateCountdown();
+    countdownInterval = window.setInterval(updateCountdown, 1000);
+  }
+}

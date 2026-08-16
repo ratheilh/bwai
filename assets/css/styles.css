@@ -187,6 +187,69 @@ a {
   margin-top: 34px;
 }
 
+.countdown {
+  max-width: 690px;
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.countdown-label {
+  margin: 0 0 14px;
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.countdown-grid > div {
+  padding: 18px 22px;
+}
+
+.countdown-grid > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.countdown-grid strong,
+.countdown-grid span {
+  display: block;
+}
+
+.countdown-grid strong {
+  color: var(--blue-dark);
+  font-size: clamp(1.75rem, 4vw, 2.6rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.countdown-grid span {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.countdown-date {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.countdown.is-complete .countdown-grid,
+.countdown.is-complete .countdown-date {
+  display: none;
+}
+
 .button {
   display: inline-flex;
   align-items: center;
@@ -767,6 +830,27 @@ h2 {
 
   .hero-actions {
     display: grid;
+  }
+
+  .countdown {
+    margin-top: 40px;
+  }
+
+  .countdown-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .countdown-grid > div {
+    padding: 16px 18px;
+    border-left: 0;
+  }
+
+  .countdown-grid > div:nth-child(even) {
+    border-left: 1px solid var(--line);
+  }
+
+  .countdown-grid > div:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
   }
 
   .photo-collage-grid {
