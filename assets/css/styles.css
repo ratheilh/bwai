@@ -567,6 +567,7 @@ h2 {
   display: grid;
   grid-template-columns: 150px 1fr;
   gap: 32px;
+  align-items: center;
   padding: 24px 26px;
   border: 1px solid rgba(8, 118, 163, 0.12);
   border-radius: 16px;
@@ -587,17 +588,24 @@ h2 {
 }
 
 .schedule .day {
-  display: grid;
-  place-items: center;
-  width: fit-content;
-  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 150px;
+  min-height: 46px;
+  padding: 9px 16px;
+  border: 1px solid rgba(8, 118, 163, 0.1);
   border-radius: 999px;
-  background: var(--blue-soft);
+  background: linear-gradient(135deg, #edf8fc, #e1f2f8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
   color: var(--blue);
   font-size: 0.88rem;
   font-weight: 800;
+  line-height: 1.2;
   text-align: center;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .schedule h3 {
@@ -732,9 +740,8 @@ h2 {
 }
 
 .committee-card ul {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 28px;
+  columns: 2;
+  column-gap: 28px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -742,8 +749,14 @@ h2 {
 
 .committee-card li {
   position: relative;
+  break-inside: avoid;
+  margin: 0 0 10px;
   padding-left: 16px;
   color: var(--muted);
+}
+
+.committee-card li:last-child {
+  margin-bottom: 0;
 }
 
 .committee-card li::before {
@@ -846,6 +859,7 @@ h2 {
 .logo-row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 22px;
   align-items: center;
   margin-top: 54px;
@@ -883,6 +897,7 @@ h2 {
 
 .footer-inner {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
   color: var(--muted);
@@ -893,9 +908,47 @@ h2 {
   margin: 0;
 }
 
-.footer-inner a {
-  font-weight: 700;
+.back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 46px;
+  padding: 6px 18px 6px 7px;
+  border: 1px solid rgba(8, 118, 163, 0.14);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 8px 22px rgba(7, 59, 85, 0.08);
+  color: var(--blue-dark);
+  font-weight: 800;
   text-decoration: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.back-to-top span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue-dark), var(--blue-bright));
+  box-shadow: 0 6px 14px rgba(7, 95, 135, 0.24);
+  color: var(--white);
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 180ms ease;
+}
+
+.back-to-top:hover,
+.back-to-top:focus-visible {
+  border-color: rgba(8, 118, 163, 0.3);
+  box-shadow: 0 12px 28px rgba(7, 59, 85, 0.14);
+  color: var(--blue);
+  transform: translateY(-2px);
+}
+
+.back-to-top:hover span,
+.back-to-top:focus-visible span {
+  transform: translateY(-2px);
 }
 
 @media (max-width: 820px) {
@@ -1014,6 +1067,7 @@ h2 {
 
   .logo-row {
     display: grid;
+    justify-items: center;
     gap: 34px;
   }
 }
@@ -1088,7 +1142,12 @@ h2 {
 
   .schedule article {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 14px;
+    align-items: start;
+  }
+
+  .schedule .day {
+    width: 150px;
   }
 
   .deadline-box {
@@ -1100,7 +1159,7 @@ h2 {
   }
 
   .committee-card ul {
-    grid-template-columns: 1fr;
+    columns: 1;
   }
 
   .information-grid dl > div {
@@ -1118,6 +1177,8 @@ h2 {
 
   .footer-inner {
     display: grid;
+    justify-items: center;
+    text-align: center;
   }
 }
 
