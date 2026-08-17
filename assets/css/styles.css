@@ -194,6 +194,7 @@ a {
 .hero-inner {
   position: relative;
   z-index: 1;
+  text-align: center;
 }
 
 .eyebrow,
@@ -231,7 +232,7 @@ a {
 
 .hero h1 {
   max-width: 920px;
-  margin: 0;
+  margin: 0 auto;
   font-size: clamp(3rem, 7.5vw, 6.8rem);
   line-height: 0.97;
   letter-spacing: -0.055em;
@@ -241,7 +242,7 @@ a {
 
 .hero-text {
   max-width: 730px;
-  margin: 34px 0 0;
+  margin: 34px auto 0;
   color: #415b68;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
   line-height: 1.65;
@@ -250,6 +251,7 @@ a {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
   margin-top: 34px;
 }
