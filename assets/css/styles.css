@@ -159,7 +159,7 @@ a {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 112px 0 96px;
+  padding: 112px 0 64px;
   background:
     radial-gradient(circle at 88% 18%, rgba(242, 163, 0, 0.24), transparent 24%),
     radial-gradient(circle at 78% 75%, rgba(22, 138, 91, 0.15), transparent 25%),
@@ -194,9 +194,6 @@ a {
 .hero-inner {
   position: relative;
   z-index: 1;
-  max-width: 940px;
-  margin-left: max(20px, calc((100vw - var(--max-width)) / 2));
-  margin-right: 20px;
 }
 
 .eyebrow,
@@ -259,12 +256,13 @@ a {
 
 .countdown {
   max-width: 690px;
-  margin-top: 48px;
+  margin: 48px auto 0;
   padding: 24px;
   border: 1px solid rgba(8, 118, 163, 0.14);
   border-radius: 20px;
   background: rgba(255, 255, 255, 0.82);
   box-shadow: var(--shadow-soft);
+  text-align: center;
   backdrop-filter: blur(12px);
 }
 
@@ -438,7 +436,7 @@ a {
 }
 
 .section {
-  padding: 100px 0;
+  padding: 48px 0;
 }
 
 .section-light {
@@ -469,12 +467,17 @@ h2 {
   font-size: 1.08rem;
 }
 
+.two-columns > .body-copy,
+.information-grid > dl {
+  padding-top: 38px;
+}
+
 .body-copy p {
   margin: 0 0 20px;
 }
 
 .photo-section {
-  padding: 0 0 100px;
+  padding: 0 0 48px;
 }
 
 .photo-section figure {
@@ -544,7 +547,7 @@ h2 {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
   gap: 64px;
-  align-items: end;
+  align-items: center;
   margin-bottom: 54px;
 }
 
@@ -582,6 +585,8 @@ h2 {
 }
 
 .schedule .day {
+  display: grid;
+  place-items: center;
   width: fit-content;
   padding: 5px 10px;
   border-radius: 999px;
@@ -589,6 +594,7 @@ h2 {
   color: var(--blue);
   font-size: 0.88rem;
   font-weight: 800;
+  text-align: center;
   text-transform: uppercase;
 }
 
@@ -932,7 +938,7 @@ h2 {
   }
 
   .hero {
-    padding: 82px 0 72px;
+    padding: 82px 0 48px;
   }
 
   .hero h1 {
@@ -953,7 +959,7 @@ h2 {
   }
 
   .section {
-    padding: 76px 0;
+    padding: 40px 0;
   }
 
   .two-columns,
@@ -963,12 +969,17 @@ h2 {
     gap: 30px;
   }
 
+  .two-columns > .body-copy,
+  .information-grid > dl {
+    padding-top: 0;
+  }
+
   .section-heading-row {
     margin-bottom: 36px;
   }
 
   .photo-section {
-    padding-bottom: 76px;
+    padding-bottom: 40px;
   }
 
   .photo-collage-grid {
